@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: arthven
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --prefix Backend && npm ci --prefix frontend --include=dev && npm run build
+    startCommand: npm run start:production
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URL
+        sync: false
+

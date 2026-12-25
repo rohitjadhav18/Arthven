@@ -90,6 +90,14 @@ Express serves the React bundle and handles deep links. The API stores cash and 
 | POST /funds, /watchlist, /profile | Signed amount in paise, symbol toggle or name update |
 | POST /alerts | Create with symbol, price and above flag, or remove by id |
 
+## Deploy on Render
+
+The included render.yaml defines a free Node web service that serves the React frontend and Express API together. Connect this repository in Render, use the root directory, and configure MONGO_URL as a secret environment variable. A persistent JWT_SECRET keeps sessions valid across restarts. Never upload an .env file.
+
+The build installs dependencies from both lockfiles and compiles React. The production command is `npm run start:production`. Render supplies PORT, and NODE_ENV=production makes the server listen on all interfaces. GET /health is available after the initial database connection succeeds.
+
+Use MongoDB Atlas for persistent data. Atlas must permit the hosting service's outbound IP ranges. Free Render instances sleep after inactivity, so the first visit can take about a minute to load. See [Render's free hosting limits](https://render.com/docs/free).
+
 ## Release checks
 
 Run `npm run verify` from the project root after setup. Install Google Chrome first. This command uses a temporary HTTP port, a fixed simulation clock and isolated SQLite accounts. It never needs your MongoDB credentials.

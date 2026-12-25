@@ -228,6 +228,8 @@ async function createApp(file, clock = Date.now) {
   const accounts = await store(file),
     app = express(),
     api = express.Router();
+  app.disable("x-powered-by");
+  app.get("/health", (req, res) => res.json({ status: "ok" }));
   app.use("/api", api);
   if (process.env.CLIENT_ORIGIN)
     api.use(require("cors")({ origin: process.env.CLIENT_ORIGIN }));
@@ -400,9 +402,7 @@ async function createApp(file, clock = Date.now) {
   if (!process.argv.includes("--dev")) {
     const root = path.resolve(__dirname, "../frontend/dist");
     app.use(express.static(root));
-    app.get("/{*rest}", (req, res) =>
-      res.sendFile("index.html", { root }),
-    );
+    app.get("/{*rest}", (req, res) => res.sendFile("index.html", { root }));
   }
   return app;
 }
@@ -414,6 +414,9 @@ if (require.main === module)
         ? path.join(__dirname, "paper.sqlite")
         : undefined,
     );
+    const host =
+      process.env.HOST ||
+      (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
     const root = path.resolve(__dirname, "../frontend"),
       port = Number(process.env.PORT || 4178);
     const server = require("node:http").createServer(app);
@@ -452,7 +455,7 @@ if (require.main === module)
         "Arthven running at http://127.0.0.1:" + server.address().port + "\n",
       ),
     );
-    server.listen(port, "127.0.0.1");
+    server.listen(port, host);
   })().catch((err) => {
     process.stderr.write(
       "Startup failed (" +

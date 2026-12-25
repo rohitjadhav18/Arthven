@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "setup": "npm install --prefix Backend && npm install --prefix frontend",
+    "start:production": "node Backend/index.js",
     "build": "npm run build --prefix frontend",
     "start": "npm run build && node --watch-path=Backend/index.js Backend/index.js",
     "local": "npm run build && node --watch-path=Backend/index.js Backend/index.js --local",
