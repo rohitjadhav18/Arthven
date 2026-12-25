@@ -5,6 +5,8 @@
 
 **An Indian equities paper-trading workspace**
 
+[Open the live Arthven website](https://arthven.onrender.com) · [Browse the source](https://github.com/rohitjadhav18/Arthven)
+
 React 19 · Vite · Express · MongoDB / SQLite · TradingView Lightweight Charts
 </div>
 
@@ -90,6 +92,10 @@ Express serves the React bundle and handles deep links. The API stores cash and 
 | POST /funds, /watchlist, /profile | Signed amount in paise, symbol toggle or name update |
 | POST /alerts | Create with symbol, price and above flag, or remove by id |
 
+## Live hosting
+
+Arthven is hosted at https://arthven.onrender.com with the React frontend and Express API served together. Accounts and trading records persist in MongoDB Atlas. Runtime credentials are configured through Render environment variables and excluded from this repository. The free service can take about a minute to wake up after inactivity.
+
 ## Deploy on Render
 
 The included render.yaml defines a free Node web service that serves the React frontend and Express API together. Connect this repository in Render, use the root directory, and configure MONGO_URL as a secret environment variable. A persistent JWT_SECRET keeps sessions valid across restarts. Never upload an .env file.
@@ -111,7 +117,7 @@ Run `npm run verify` from the project root after setup. Install Google Chrome fi
 | Layout | Desktop and touch-enabled mobile Chrome emulation, card padding, navigation contrast and viewport overflow checks |
 | API | Account isolation, invalid orders, stale prices, watchlist updates, legacy profiles and candle consistency |
 
-Browser emulation cannot verify every physical device. The automated suite does not exercise a hosted MongoDB deployment.
+Browser emulation cannot verify every physical device. The automated suite uses SQLite. A separate deployment check verified hosted signup, login, profile edits, simulated buy/sell orders, fund transfers, and MongoDB persistence across sessions, plus desktop and mobile browser navigation at the live URL.
 
 ## Development and publishing
 
