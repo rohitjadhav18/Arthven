@@ -1,0 +1,15 @@
+{
+  "name": "arthven",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix Backend && npm install --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run build && node --watch-path=Backend/index.js Backend/index.js",
+    "local": "npm run build && node --watch-path=Backend/index.js Backend/index.js --local",
+    "dev": "node --watch-path=Backend/index.js Backend/index.js --dev",
+    "lint": "node frontend/node_modules/eslint/bin/eslint.js --config eslint.config.mjs frontend/src frontend/browser.mjs frontend/vite.config.js Backend/index.js Backend/test.cjs --max-warnings 0",
+    "test": "node --test Backend/test.cjs",
+    "e2e": "npm run build && node frontend/browser.mjs",
+    "verify": "npm run lint && npm test && npm run e2e"
+  }
+}
